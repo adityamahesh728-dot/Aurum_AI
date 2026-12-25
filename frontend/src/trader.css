@@ -1,0 +1,249 @@
+.intel.trader13 {
+  --muted: #b4bfcd;
+  font-size: 14px;
+}
+.intel.trader13.light {
+  --muted: #4f6275;
+}
+.trader13 .ic-market {
+  padding: 12px 0;
+  gap: clamp(10px, 2.2vw, 34px);
+}
+.trader13 .ic-market strong {
+  font-size: 19px;
+}
+.clock13,
+.strip13,
+.journal13 form,
+.ask13 form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.clock13 {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 6px;
+}
+.trader13 .ic-layout {
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 28vw, 415px);
+}
+.trader13 .ic-brief strong {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.trader13 .ic-brief p,
+.trader13 .desk13 p,
+.ask13 p,
+.journal13 p {
+  margin: 9px 0;
+}
+.trader13 .ic-brief,
+.trader13 .ic-ladder {
+  font-size: 13px;
+}
+.trader13 .ic-ladder .strip13 {
+  padding: 8px 12px;
+}
+.trader13 .ic-level {
+  line-height: 1.6;
+}
+.trader13 .ic-level span:first-child {
+  min-width: 0;
+}
+.trader13 .ic-level small {
+  white-space: normal;
+}
+.trader13 .desk13 {
+  padding: 14px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.trader13 summary {
+  cursor: pointer;
+  color: var(--gold);
+  padding: 9px 0;
+}
+.trader13 .ask13 {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 0 auto;
+  width: min(460px, 100vw);
+  padding: 22px;
+  overflow: auto;
+  background: var(--panel);
+  border-left: 1px solid var(--edge);
+  box-shadow: -10px 0 40px #0004;
+  overflow-wrap: anywhere;
+}
+.trader13 .ask13 .strip13 {
+  justify-content: space-between;
+}
+.trader13 .ask13 input {
+  flex: 1;
+}
+.trader13 input,
+.trader13 select {
+  max-width: 100%;
+}
+.trader13 .ask13 a,
+.trader13 .desk13 a {
+  color: var(--gold);
+}
+.trader13 pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 290px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.trader13 .journal13 label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 235px;
+}
+.intel.trader13 .journal13 svg {
+  width: min(100%, 560px);
+  height: auto;
+  display: block;
+}
+.trader13 button:focus-visible,
+.trader13 summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+@media (max-width: 850px) {
+  .trader13 .ic-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trader13 .ic-lead {
+    grid-row: auto;
+  }
+  .trader13 .ic-main {
+    grid-row: 1;
+  }
+  .trader13 .ic-top {
+    gap: 5px;
+    padding: 7px 2%;
+    justify-content: flex-start;
+  }
+  .trader13 .ic-logo {
+    width: auto;
+    order: -1;
+  }
+  .trader13 .ic-market {
+    gap: 6px;
+  }
+  .trader13 .ic-market strong {
+    font-size: 15px;
+  }
+  .trader13 .clock13 {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .trader13 .ic-top select {
+    flex: auto;
+  }
+  .trader13 .ic-tools {
+    gap: 5px;
+  }
+  .trader13 .ic-tools button {
+    padding: 6px 8px;
+  }
+}
+.trader13 .read13 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0 0 10px;
+  border-block: 1px solid var(--edge);
+  background: var(--panel);
+}
+.trader13 .read13 > div,
+.trader13 .read13 > button {
+  display: grid;
+  padding: 9px 12px;
+  border: none;
+  border-right: 1px solid var(--edge);
+  border-radius: 0;
+  text-align: left;
+  gap: 4px;
+  line-height: 1.28;
+  align-content: start;
+}
+.trader13 .read13 small {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.trader13 .read13 strong {
+  font-size: 14px;
+  font-weight: 590;
+}
+.trader13 .ic-brief div:before {
+  content: none;
+}
+.trader13 .ic-brief details summary {
+  font-size: 13px;
+}
+.trader13 .ic-brief .amber {
+  border-left: 2px solid var(--gold);
+  padding-left: 9px;
+}
+.trader13 .ic-tools .picked {
+  border-color: var(--gold);
+}
+.trader13 .strip13 button {
+  font-size: 13px;
+}
+.trader13 .ic-risk {
+  flex-wrap: wrap;
+}
+.trader13 button {
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+@media (max-width: 950px) {
+  .trader13 .read13 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .trader13 .read13 > div,
+  .trader13 .read13 > button {
+    padding: 6px;
+    gap: 1px;
+  }
+  .trader13 .read13 strong {
+    font-size: 12px;
+  }
+  .trader13 .read13 small {
+    font-size: 9px;
+    letter-spacing: 0.025em;
+  }
+}
+@media (max-width: 590px) {
+  .trader13 .ic-market {
+    font-size: 12px;
+  }
+  .trader13 .ic-top button,
+  .trader13 .ic-top select {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .trader13 .ic-market strong {
+    font-size: 13px;
+  }
+  .trader13 .ic-market small {
+    font-size: 9px;
+  }
+  .trader13 .ic-chart:not(.ic-full):not(:has(.ic-menu)) {
+    height: 365px;
+    min-height: 365px;
+  }
+  .trader13 .ic-plot {
+    min-height: 230px;
+  }
+}

@@ -1,0 +1,353 @@
+body {
+  --rail: 54px;
+  --bg18: #090c10;
+  --panel18: #11161d;
+  --edge18: #29303a;
+  --ink18: #eef2f6;
+  --muted18: #abb7c7;
+  --gold18: #edc579;
+  --tint18: #302819;
+}
+body.day18 {
+  --bg18: #edf1f5;
+  --panel18: #fff;
+  --edge18: #cdd6e0;
+  --ink18: #182330;
+  --muted18: #435469;
+  --gold18: #774909;
+  --tint18: #fff4df;
+  background: var(--bg18);
+  color: var(--ink18);
+}
+body:has(.rail18.wide) {
+  --rail: 230px;
+}
+#root:has(.rail18) {
+  padding-left: var(--rail);
+  min-height: 100vh;
+}
+.rail18 .opsmenu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  width: var(--rail);
+  background: var(--panel18);
+  color: var(--muted18);
+  border-right: 1px solid var(--edge18);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font: 500 13px/1.3 system-ui;
+}
+.rail18 .opsmenu div {
+  display: block;
+  padding: 0;
+  color: inherit;
+}
+.rail18 .opsmenu .routes18 {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 4px 7px 20px;
+}
+.rail18 :is(a, summary, button:not(.veil18)) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 35px;
+  width: 100%;
+  padding: 0 10px;
+  white-space: nowrap;
+  border-radius: 7px;
+}
+.rail18 summary::-webkit-details-marker {
+  display: none;
+}
+.rail18 summary {
+  height: 49px;
+  border-bottom: 1px solid var(--edge18);
+  border-radius: 0;
+  color: var(--gold18);
+  padding-left: 17px;
+  letter-spacing: 2px;
+  font-weight: 750;
+}
+.rail18 :is(a, button):hover,
+.rail18 a[aria-current] {
+  background: var(--tint18);
+  color: var(--gold18);
+}
+.rail18 small {
+  display: block;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  padding: 12px 10px 4px;
+}
+.rail18:not(.wide) :is(span, small),
+.veil18 {
+  display: none;
+}
+.rail18:not(.wide) .routes18 > div + div {
+  border-top: 1px solid var(--edge18);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--gold18);
+  outline-offset: -2px;
+}
+.day18 .s9,
+.day18 .s9 :is(h1, h2, h3, strong, button, input, select) {
+  color: var(--ink18);
+  color-scheme: light;
+}
+.day18 .s9 :is(section, article, button, select, input, .s9brief, .wait),
+.day18 .aa section {
+  background: var(--panel18);
+  border-color: var(--edge18);
+  color: var(--ink18);
+}
+.day18 .s9 :is(.chosen, small, a) {
+  color: var(--gold18);
+}
+.day18 .intel:not(.trader13) {
+  --bg: #edf1f5;
+  --text: #182330;
+  --edge: #cdd6e0;
+  --muted: #435469;
+  --panel: white;
+  --hover: #eef2f7;
+  --gold: #774909;
+  --pick: #fff4df;
+  --green: #07654b;
+  --red: #a12332;
+  color-scheme: light;
+}
+.day18 .intel section {
+  background: var(--panel18);
+  border-color: var(--edge18);
+}
+.s9 > header,
+.aa > nav,
+.lab > .ic-top > a,
+.ic-top .ic-logo,
+.ic-top [title="Switch theme"] {
+  display: none;
+}
+@media (max-width: 860px) {
+  #root:has(.rail18) {
+    padding: 39px 0 0;
+  }
+  .rail18 .opsmenu {
+    width: 100%;
+    height: 39px;
+  }
+  .rail18 .opsmenu summary {
+    height: 39px;
+    font-size: 11px;
+  }
+  .rail18:not(.wide) summary span {
+    display: block;
+  }
+  .rail18:not(.wide) .opsmenu .routes18 {
+    display: none;
+  }
+  .rail18.wide .opsmenu {
+    width: 245px;
+    height: 100dvh;
+  }
+  .rail18 .veil18 {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: #0008;
+    width: 100%;
+  }
+  .rail18 .routes18 a {
+    height: 42px;
+  }
+}
+.review18,
+.guide18,
+.more18,
+.matrix18 {
+  background: var(--panel18);
+  color: var(--ink18);
+  border: 1px solid var(--edge18);
+  border-radius: 9px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  line-height: 1.55;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.review18,
+.counts18 {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+}
+.review18 b,
+.guide18 b,
+.guide18 a,
+.review18 a,
+.counts18 strong,
+.review18 strong {
+  color: var(--gold18);
+}
+.review18 select {
+  margin-left: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.warn18 {
+  border-left: 3px solid var(--gold18);
+  background: var(--tint18);
+}
+.guide18 p {
+  margin: 6px 0;
+}
+.counts18 > div {
+  flex: 1;
+  min-width: 150px;
+  border-top: 1px solid var(--edge18);
+  padding: 8px 0;
+}
+.counts18 strong {
+  display: block;
+  font-size: 22px;
+}
+.matrix18 {
+  overflow: auto;
+  max-height: 415px;
+  max-width: 100%;
+  padding: 0;
+}
+.matrix18 table {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+.matrix18 :is(td, th) {
+  padding: 7px;
+  border-bottom: 1px solid var(--edge18);
+}
+.matrix18 th {
+  position: sticky;
+  top: 0;
+  background: var(--panel18);
+  z-index: 1;
+}
+.matrix18 tr[aria-selected="true"] {
+  background: var(--tint18);
+}
+.matrix18 details[open] {
+  white-space: normal;
+  width: 180px;
+}
+summary {
+  cursor: pointer;
+}
+body .rail18 .opsmenu {
+  padding: 0;
+}
+body .rail18 .opsmenu div {
+  flex-wrap: nowrap;
+}
+.day18 .s9 p,
+.day18 .s9 label {
+  color: var(--muted18);
+}
+@media (max-width: 600px) {
+  .review18 {
+    font-size: 12px;
+    gap: 4px 9px;
+    padding: 8px;
+  }
+  .review18 select {
+    margin: 0;
+  }
+  .review18 > * {
+    max-width: 100%;
+  }
+}
+.rail18 span[data-name]::before {
+  content: attr(data-name);
+}
+body .s9 > header,
+body .aa > nav {
+  display: none;
+}
+body .trader13 .ask13,
+body .ic-full {
+  z-index: 65;
+}
+body .day18,
+.day18 .rail18 button {
+  color: var(--ink18);
+}
+body .lab .ic-top > a {
+  display: none;
+}
+.day18 .s9 :is(summary, b, .s9detail strong) {
+  color: var(--gold18);
+}
+.day18 .s9 .s9brief {
+  background: #fff8ed;
+}
+.day18 .s9 .s9chips span {
+  background: #eef2f5;
+  color: var(--ink18);
+}
+.day18 .s9 button:hover {
+  background: var(--tint18);
+}
+.ic-plot svg [data-event] {
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+}
+.demo18 {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+}
+@media (max-width: 860px) {
+  .demo18 {
+    top: 39px;
+    position: static;
+  }
+  .aa main aside {
+    grid-row: 2;
+  }
+  .aa .thread {
+    min-width: 0;
+  }
+}
+@media (max-width: 860px) {
+  body:has(.demo18) .rail18:not(.wide) summary:after {
+    content: "Historical review";
+    margin-left: auto;
+    font-size: 10px;
+  }
+}
+.aa section p b {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+body .rail18 .opsmenu .routes18 {
+  flex: 1;
+  min-height: 0;
+}
+.rail18 .opsmenu button {
+  background: transparent;
+}
+body .rail18 .opsmenu button:hover {
+  background: var(--tint18);
+}
+.ic-plot svg [data-event]:focus {
+  stroke: var(--gold);
+  outline: 1px solid var(--gold);
+}

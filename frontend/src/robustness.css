@@ -1,0 +1,34 @@
+.rob .btform button[aria-pressed="false"] {
+  background: #191c20;
+  color: #c7cbd4;
+}
+.rob .bthead:first-child {
+  border-bottom: 1px solid #343537;
+  padding-bottom: 18px;
+}
+.rob table td {
+  font-size: 13px;
+}
+.rob .btwrap {
+  max-height: 460px;
+}
+.rob h2 {
+  margin-top: 24px;
+}
+.rob .btmetrics article:last-child {
+  border-color: #715c38;
+}
+.rob .btmetrics article:nth-child(5) {
+  background: #272218;
+}
+.rob small {
+  line-height: 1.7;
+}
+@media (max-width: 540px) {
+  .rob .btmetrics article {
+    padding: 9px 12px;
+  }
+  .rob .bthead select {
+    max-width: 100%;
+  }
+}

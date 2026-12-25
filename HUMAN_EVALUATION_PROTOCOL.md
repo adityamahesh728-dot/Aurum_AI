@@ -1,0 +1,20 @@
+# Printable participant protocol · 14.1
+
+1. Open http://127.0.0.1:8120/#validation in a clean browser profile on the local machine. Explain the study, use of timing, storage and right to cancel. No names, account information or trading decisions. Proceed only with consent. Assign a random participant code unrelated to the person.
+2. Record experience group, viewport and input method separately with consent. Use a different browser profile for each participant. Disable developer tools during blind review. The organizer can export all responses in that profile. Local browser storage is unencrypted. Export to private storage only with permission. Clear the dedicated profile on withdrawal.
+3. For blind annotation choose an example before Begin. Ask whether a recognizable formation is present. Record present, absent, ambiguous, incorrect boundaries or incorrect classification. Put the proposed name and endpoints in optional feedback. Blind participants cannot inspect algorithm boundaries, so reserve the last two categories for independently supplied candidate drawings. Do not show later bars. Adjacent examples overlap. Have at least two independent participants review identical examples in shuffled order before adjudication.
+4. In Timed task, select a question and press Begin. The task panel uses a fixed M15 replay at 2026-12-23 16:47 UTC. Read trend, nearest support lower edge, nearest resistance upper edge, active pattern, opposing structural directions, first unsatisfied rule, controlled stale warning or first scenario invalidation. Use the displayed wording. For opposing frames enter frame codes in row order separated by spaces. Use None if none and Unavailable if a field is missing.
+5. The timer runs from data arrival to the final answer edit. Record difficulty from 1 (easy) to 5 (hard) and optional feedback, then save. Clicks count interactions inside the evidence section. Entries retain cutoff and task index. Exact string agreement checks extraction from the application's own evidence. It cannot establish the market interpretation is correct. Report spelling mismatches separately.
+6. First-exposure comprehension requires a separate unassisted test on the full workspace. Randomize device order, record time from first visible chart and responses at 10 and 15 seconds, retain wrong answers and timeouts. Repeated exposure to this single task snapshot biases timing. Use unseen nonoverlapping snapshots before making broader claims.
+
+Predefine at least 100 distinct nonoverlapping charts with independent double labels and at least 20 positive and 20 negative adjudications per class before reporting class metrics. Report exclusions and agreement before adjudication. The 16 available pilot cutoffs cannot meet that gate. No participants have been enrolled by this audit.
+
+## Phase 15 facilitator card
+
+Use a fresh browser profile and anonymous code per consenting volunteer. Allow withdrawal or skipping at any time. In Validation use timed tasks at strict XAUUSD M15 epoch 1798044420. Keep the facilitator key hidden. Abort if the replay is unavailable or the snapshot differs from SNAPSHOT_CONSISTENCY.md.
+
+* Beginners read the trend and the nearest support and resistance edges. Key for this replay is Bearish, lower support 3573.82 and upper resistance 3589.
+* Experienced traders identify the formation, opposing frames and invalidation. Expect Spinning top in the original projection, list only non-late frames opposite the selected direction and quote the first scenario invalidation verbatim. Score against the frozen replay fields shown in Validation.
+* Engineering students identify the controlled stale warning and first blocked rule. Expect Yes and the first comparison entry without satisfied conditions. Ask why replay must exclude later evidence.
+
+Start timing on display, stop at answer and retain errors, skips and prompting separately. Ask for clarity, confidence and one confusing element without identifying details. Export only this code and verify it before retaining the file locally. Record task version and assistance. No human results collected by this implementation.

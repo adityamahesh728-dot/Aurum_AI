@@ -1,0 +1,587 @@
+.intel {
+  --bg: #090c10;
+  --panel: #101419;
+  --edge: #252b33;
+  --hover: #1d242e;
+  --text: #ebeff4;
+  --muted: #a2adbc;
+  --gold: #ebc47d;
+  --pick: #30291f;
+  --green: #50d3ae;
+  --red: #ff8789;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  font:
+    13px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+.intel.light {
+  --bg: #edf0f4;
+  --panel: white;
+  --edge: #dae0e8;
+  --hover: #f0f4f8;
+  --text: #1c2630;
+  --muted: #516171;
+  --gold: #815608;
+  --pick: #fff4d5;
+  --green: #066952;
+  --red: #ac343c;
+  color-scheme: light;
+}
+.intel svg:not(.ic-plot svg) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.intel button,
+.intel select,
+.intel input {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: 6px 9px;
+  border-radius: 5px;
+  min-width: 0;
+}
+.intel button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.intel button:hover,
+.intel nav a:hover {
+  background: var(--hover);
+  filter: none;
+}
+.intel button.picked,
+.intel .current {
+  background: var(--pick);
+  color: var(--gold);
+}
+.intel :focus-visible {
+  outline: 2px solid var(--gold);
+}
+.intel em,
+.intel .amber,
+.intel summary b {
+  color: var(--gold);
+}
+.intel .bull {
+  color: var(--green);
+}
+.intel .bear,
+.intel [role="alert"] {
+  color: var(--red);
+}
+.intel p,
+.ic-caption,
+.intel footer,
+.ic-ohlc {
+  color: var(--muted);
+  font-size: 12px;
+}
+.intel small {
+  display: block;
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.ic-top,
+.ic-tools,
+.ic-market,
+.ic-row,
+.ic-caption,
+.ic-risk,
+.ic-price,
+.ic-logo,
+.intel nav a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ic-top {
+  padding: 10px 2%;
+  border-bottom: 1px solid var(--edge);
+  background: var(--panel);
+}
+.ic-logo {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin: 0 12px;
+}
+.ic-logo b,
+.ic-logo svg {
+  color: var(--gold);
+}
+.intel .ic-logo svg:not(.ic-plot svg) {
+  width: 28px;
+  height: 28px;
+}
+.ic-title {
+  border-left: 1px solid var(--edge);
+  padding-left: 19px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 15px;
+}
+.ic-push {
+  flex: 1;
+}
+.intel nav {
+  position: fixed;
+  top: 54px;
+  bottom: 0;
+  left: 0;
+  z-index: 9;
+  background: var(--panel);
+  border-right: 1px solid var(--edge);
+  width: 240px;
+  padding: 22px;
+  box-shadow: 10px 15px 35px #0005;
+  overflow: auto;
+}
+.intel nav a {
+  border-bottom: 1px solid var(--edge);
+  padding: 15px 0;
+  gap: 12px;
+}
+.intel nav svg:last-child {
+  margin-left: auto;
+}
+.intel nav p {
+  margin-top: 18px;
+}
+.ic-wrap {
+  width: 96%;
+  max-width: 1760px;
+  margin: auto;
+}
+.ic-market {
+  gap: clamp(16px, 2.8vw, 56px);
+  padding: 17px 0;
+  font-size: 15px;
+  font-weight: 550;
+  border-bottom: 1px solid var(--edge);
+}
+.ic-market strong {
+  font-size: 20px;
+  line-height: 1;
+}
+.ic-market em,
+.ic-market b {
+  font-size: 13px;
+}
+.ic-tools {
+  padding: 10px 0;
+}
+.ic-tools label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ic-tools input {
+  margin-left: 6px;
+}
+.ic-layout,
+.ic-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 26vw, 415px);
+  gap: 12px;
+}
+.ic-main,
+.intel aside,
+.ic-panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  min-width: 0;
+}
+.ic-main {
+  display: flex;
+  flex-direction: column;
+}
+.ic-chart {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: clamp(420px, 51vh, 630px);
+  position: relative;
+}
+.ic-full {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  background: var(--panel);
+}
+.ic-row,
+.ic-caption,
+.ic-ohlc,
+.ic-menu {
+  padding: 9px 13px;
+}
+.ic-row strong {
+  margin-right: auto;
+}
+.ic-row select {
+  max-width: 190px;
+}
+.ic-plot {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+}
+.ic-ohlc {
+  padding-top: 0;
+  font-size: 11px;
+}
+.ic-caption,
+.ic-price {
+  justify-content: space-between;
+  border-top: 1px solid var(--edge);
+}
+.ic-empty {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  z-index: 4;
+  color: var(--muted);
+}
+.ic-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+  gap: 6px;
+  font-size: 12px;
+}
+.ic-menu input {
+  accent-color: var(--gold);
+}
+.intel h2 {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--edge);
+}
+.intel h2 em {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 500;
+}
+.ic-brief {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--edge);
+  line-height: 1.6;
+}
+.ic-brief strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+.ic-brief div:before {
+  content: "·";
+  color: var(--gold);
+  margin-right: 7px;
+}
+.ic-brief p {
+  margin-top: 5px;
+}
+.intel .ic-level {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  padding: 6px 13px;
+  text-align: left;
+  font-size: 12px;
+  border-bottom: 1px solid var(--edge);
+}
+.ic-level span + span {
+  text-align: right;
+}
+.ic-level small {
+  letter-spacing: 0;
+  font-size: 11px;
+  text-transform: none;
+  margin: 0;
+  font-weight: 400;
+}
+.ic-price {
+  padding: 7px 14px;
+  background: var(--hover);
+  color: var(--gold);
+}
+.intel aside > p,
+.ic-panel > p {
+  padding: 6px 14px;
+}
+.ic-risk {
+  margin: 10px 0;
+  font-size: 12px;
+  color: var(--gold);
+  padding: 8px 12px;
+  border-left: 2px solid var(--gold);
+  background: var(--pick);
+  flex-wrap: nowrap;
+}
+.ic-scroll {
+  overflow: auto;
+}
+.intel table {
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.intel td,
+.intel th {
+  padding: 6px 13px;
+  border-bottom: 1px solid var(--edge);
+}
+.intel th {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.intel td button {
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  font-weight: bold;
+}
+.ic-bottom {
+  grid-template-columns: 1fr 1fr;
+}
+.ic-panel {
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.ic-panel summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+}
+.ic-panel summary b {
+  float: right;
+  font-size: 12px;
+  font-weight: 500;
+}
+.ic-panel details p {
+  margin: 8px 14px;
+}
+.intel footer {
+  padding: 12px 0 26px;
+}
+.ic-loading {
+  margin-top: 12px;
+  height: 50vh;
+  background: var(--panel);
+  padding: 20px;
+  color: var(--muted);
+  border: 1px solid var(--edge);
+}
+@media (max-width: 1020px) {
+  .ic-market {
+    gap: 15px;
+    font-size: 13px;
+  }
+  .ic-market strong {
+    font-size: 16px;
+  }
+  .ic-market .ic-push {
+    display: none;
+  }
+  .ic-market {
+    justify-content: space-between;
+  }
+  .ic-title {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .ic-layout,
+  .ic-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ic-market {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .ic-top,
+  .ic-tools,
+  .ic-row {
+    gap: 4px;
+  }
+  .ic-top button,
+  .ic-top select {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .ic-chart {
+    min-height: 390px;
+  }
+  .ic-logo {
+    margin: 0 4px;
+    font-size: 14px;
+  }
+  .ic-market small {
+    letter-spacing: 0.03em;
+  }
+  .intel h2 {
+    padding: 8px 11px;
+  }
+}
+@media (max-width: 590px) {
+  .ic-market {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px 3px;
+    padding: 11px 0;
+  }
+  .ic-market > div:last-child {
+    grid-column: span 2;
+  }
+  .ic-market b,
+  .ic-market strong,
+  .ic-market em {
+    font-size: 12px;
+  }
+  .ic-top .ic-push,
+  .ic-tools .ic-push {
+    display: none;
+  }
+  .ic-top {
+    justify-content: space-between;
+  }
+  .ic-logo {
+    width: calc(100% - 110px);
+  }
+  .ic-tools label {
+    margin-left: 0;
+  }
+  .ic-tools input {
+    width: 177px;
+  }
+  .ic-top select {
+    flex: 1;
+  }
+  .ic-row strong {
+    width: 100%;
+  }
+  .ic-row select {
+    max-width: 170px;
+    margin-right: auto;
+  }
+  .ic-row,
+  .ic-caption {
+    padding: 7px;
+  }
+  .ic-caption {
+    font-size: 10px;
+  }
+  .ic-ohlc {
+    padding: 0 8px 5px;
+    font-size: 10px;
+  }
+  .ic-risk {
+    line-height: 1.65;
+  }
+  .intel nav {
+    top: 90px;
+  }
+  .ic-level span + span {
+    max-width: 45%;
+  }
+  .ic-chart {
+    min-height: 375px;
+  }
+  .ic-full {
+    overflow: auto;
+  }
+}
+.ic-plot {
+  contain: size;
+  min-height: 280px;
+}
+.ic-plot > .tv-lightweight-charts {
+  position: absolute !important;
+  inset: 0;
+}
+.ic-chart:has(.ic-menu) {
+  min-height: 520px;
+}
+.ic-ladder > p {
+  padding: 10px;
+}
+.ic-brief p.amber:empty {
+  display: none;
+}
+.ic-full .ic-plot {
+  min-height: 0;
+}
+@media (max-width: 850px) {
+  .intel aside {
+    display: contents;
+  }
+  .ic-lead,
+  .ic-ladder {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+  }
+  .ic-lead {
+    grid-row: 1;
+  }
+  .ic-layout {
+    gap: 8px;
+  }
+  .ic-lead h2 {
+    padding: 6px 11px;
+  }
+  .ic-brief {
+    padding: 8px 11px;
+    line-height: 1.45;
+  }
+  .ic-brief strong {
+    font-size: 14px;
+  }
+  .ic-brief p {
+    margin-top: 3px;
+  }
+  .ic-plot {
+    min-height: 260px;
+  }
+  .ic-chart:has(.ic-menu) {
+    min-height: 540px;
+  }
+  .ic-chart:not(.ic-full) {
+    flex: none;
+    height: 400px;
+  }
+  .ic-caption {
+    gap: 3px;
+  }
+}
+.ic-loading:after {
+  display: block;
+  content: "";
+  height: 70%;
+  margin-top: 20px;
+  background: repeating-linear-gradient(
+    var(--hover) 0 9px,
+    transparent 9px 32px
+  );
+  opacity: 0.6;
+}

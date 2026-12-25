@@ -1,0 +1,103 @@
+.opsmenu {
+  background: #12151b;
+  color: #eace92;
+  padding: 7px 4%;
+  font: 600 13px system-ui;
+  border-bottom: 1px solid #303338;
+}
+.opsmenu summary,
+.ops summary {
+  cursor: pointer;
+}
+.opsmenu div {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  color: #e2e4e8;
+}
+.opsmenu a:hover {
+  color: #edc56d;
+}
+.ops {
+  --surface: #14171d;
+  --line: #292e36;
+  --muted: #a2afc1;
+  --gold: #edc67f;
+  background: #090b0f;
+  color: #f3f5f6;
+  min-height: 100vh;
+  overflow-wrap: anywhere;
+  font: 15px/1.6 system-ui;
+}
+.ops.light {
+  --surface: white;
+  --muted: #4b596e;
+  --gold: #885511;
+  --line: #ddd;
+  color: #202836;
+  background: #f5f6f8;
+}
+.ops main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 32px 4%;
+}
+.ops h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -0.04em;
+  font-weight: 580;
+}
+.ops h2,
+.ops h3 {
+  font-size: 19px;
+  font-weight: 550;
+  margin: 12px 0;
+}
+.ops p,
+.ops small {
+  color: var(--muted);
+  margin: 9px 0;
+}
+.ops section,
+.ops .opbar,
+.ops input,
+.ops select,
+.ops button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 14px;
+  border-radius: 14px;
+  margin: 14px 0;
+  color: inherit;
+}
+.ops .opbar,
+.ops label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ops .opbar,
+.ops summary {
+  color: var(--gold);
+}
+.ops .opgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 12px;
+}
+.ops .opgrid div {
+  border-top: 1px solid var(--line);
+  padding: 8px;
+}
+.ops b {
+  display: block;
+  font-size: 17px;
+}
+.ops pre {
+  white-space: pre-wrap;
+  font-size: 13px;
+  max-height: 340px;
+  overflow: auto;
+}

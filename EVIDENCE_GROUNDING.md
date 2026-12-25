@@ -1,0 +1,7 @@
+# Evidence grounding
+
+Every card carries a response-local ID, symbol, frame, mode, module, version, record path or event key, typed metadata, value object, units, quality and clocks. Prices use XAUUSD quote units, distances use price or ATR multiples, indicator ranks use percentiles, simulated returns use initial risk units R. Inspect the raw object for full precision. Observed is the event or source snapshot time when known. Available is a conservative as-of bound, not the first publication instant. Some composite records share a clock. Historical report clocks describe sample endpoints. Research is excluded wholesale from replay.
+
+Quotes come from the existing stream, technical votes and indicators from the selected segment, zones from the multi-frame ladder relative to the selected close, structures and patterns from confirmed prefixes. Only recent marks, active patterns, a bounded recent event list and recent areas are exposed. Absence in these lists cannot establish historical absence. Scenarios are conditional. Session strategies keep their existing gates. The S9 scan and sparse historical ledger are distinct.
+
+The response validator recomputes the extractive summary from the cards, checks IDs, time ordering, replay sources and mode. This checks attribution and consistency. It cannot independently certify a source engine, historical clock, broker fill or research design. The optional model cannot supply free text. S8.4.1 exposes aggregate counts only.

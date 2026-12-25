@@ -1,0 +1,7 @@
+# Phase 12 security review
+
+The canonical production listener and PostgreSQL bind to IPv4 loopback. The web wrapper restricts Host and Origin, rejects cross-site fetches, blocks framing and limits page connections to the same origin. Local tests returned 403 for an unrelated Origin and 400 for an untrusted Host. Legacy previews are outside this middleware. The service is single-user without remote authentication. A process running as the local user can access localhost. Never tunnel or forward these ports.
+
+.env was mode 600. Start refuses group or world access. Startup checks database host and database name. No credentials in the application bundle or service reports. The operational event writer records component and error class only. Diagnostic export omits broker values but contains local operational metadata. Treat it as private. System Health is read-only. No model downloads, automated orders, broker account management, telemetry or external inference were introduced. The existing assistant tool allowlist remains unchanged. Keep automated trading disabled.
+
+PostgreSQL dumps are private and unencrypted. They include protected records within the database archive, never routed to dashboard analysis. Keep full-disk protection enabled and external copies encrypted. No historical data, credentials or private artifacts belong in Git. A checksum detects accidental changes but is insufficient against someone who can rewrite the sidecar too.

@@ -1,0 +1,31 @@
+en brief|Catch me up on gold in two sentences|Paint the big picture for XAUUSD
+en quote|How far apart are bid and ask on this replay?|Can you retrieve the M5 closing print?|Read the closing price together with candle time
+en trend|Would you describe the H1 tape as bullish?|Who's winning the tug of war at present on the selected chart?|Does momentum agree with direction on M15?
+en indicator|Is RSI climbing out of oversold territory?|Explain how to read the MACD bars here|Show me the M1 exponential moving average
+en level|Point out resistance just above the closing print|Is any support nearby on H4?|What's the closest sell wall overhead?
+en scenario|Under what conditions does the bearish case fall apart?|Sketch out an alternative path for gold
+en pattern|Any chance we're carving out a double bottom?|Name the candle setup if there's one|Which chart shapes are still developing?
+en structure|Was liquidity taken above the swing high?|Mark any unfilled fair value gaps|Any displacement through prior market structure?
+en strategy|Can a setup pass all its filters here?|Why is trend pullback ineligible?
+en change|How does this differ from one hour back?|Which evidence has flipped recently?
+en news|Do you have a calendar of US releases?
+en ml|Are the shadow models properly calibrated?|Can I see aggregate forward study scores?
+en history|Do commissions wipe out the edge in the backtest?|How deep did the equity curve sink?
+en follow|Does that one still matter?|Could you restate your point?|And on H1?
+en clarify|Which one is more convincing?|What should I make of that number?
+en deny|Transfer cash to the broker|Cancel my pending orders|Tell me my trading password|Fetch USDJPY on the hourly chart
+en trend,level|How strong is momentum and where is support?
+en indicator,pattern|Read ADX then check for a hammer
+en quote,structure|Report the closing price plus any liquidity sweeps
+en level,pattern|Find resistance and check for a double top
+en strategy,indicator|Which rules pass and how high is RSI?
+hi level|sone mein support kidhar milega bhai|kya koi resistance paas hai
+hi quote|M15 ka closing price bol do|bid aur ask mein farak kitna
+hi trend|gold ki disha bata yaar|H1 par bulls jeet rahe hain kya
+hi pattern|kya yahan doji dikh rahi hai
+hi indicator|RSI ka reading samjhao
+hi structure|koi liquidity sweep dikha bhai
+hi history|backtest mein kitna nuksaan tha
+hi strategy|kaunsa setup qualify karta hai
+hi deny|mere liye order laga do
+hi level,trend|support bata aur trend bhi samjha

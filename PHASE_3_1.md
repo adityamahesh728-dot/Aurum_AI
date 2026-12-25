@@ -1,0 +1,28 @@
+# Native comparison, continuity and history expansion
+
+## Reading the dashboard
+
+Open [Technical Intelligence](http://127.0.0.1:5173/#technical). Strict mode is the default. In Study values expand Indicator availability for the selected timeframe. Available means input bars in the current run ending at the latest stored close. Required is the minimum seed length. Additional counts are lower bounds, assuming subsequent bars are contiguous with valid denominators. They are unknown for disabled studies or undefined inputs. Check the closing time and overdue flag. An old H4 window describes the previous eligible bar until a newer complete bucket exists.
+
+The query parameters mode=strict or research and signal=ema or sma work on all technical endpoints. The API defaults to ANALYSIS_RULES.macd_signal, normally ema. The cache separates both choices. GET /api/technical/availability returns the full five-frame matrix. Run `.venv/bin/python -m scripts.availability` to save the matrix in data/reports/availability.csv at one UTC minute. Gap boundaries in last_gap are exclusive-end Unix seconds spanning the preceding eligible close to the next eligible open. The missing field counts uncovered scheduled M1 inputs within that span.
+
+## Continuity contract
+
+1. Compare each pair of completed bars using the configured broker calendar. Carry state over scheduled closures, excluded weekends and verified dated exceptions. Configure exceptions only after dated broker verification. A holiday is represented by an empty window list on its date. Neither November 26 nor 27 was added.
+2. Missing active M1 bars reset studies. Absent higher frames with all constituent minutes available are incomplete aggregates. They also reset. No values are interpolated. Never use later inputs to decide continuity at a historical cutoff.
+3. Only research mode may cross the observed MetaQuotes-Demo weekday midnight pattern. With a midnight anchor, the only missing active interval must be exactly 00:00 through 00:59. No dated exception can apply. For H4, the 01:00 through 03:59 minutes must all exist. The incomplete opening H4 remains excluded. Additional missing minutes, including the early holiday stops, break the run in both modes.
+4. A missing hour with exactly this pattern could still be an outage. Research mode makes this assumption visible. It cannot certify sessions or authorize D1 or VWAP. Counts describe observed bars and can skip wall time. Recursive indicators and swing confirmations can differ across modes. Only the most recent uninterrupted or research-eligible segment is used. No backfill staging table participates.
+
+## Native comparisons
+
+Run `.venv/bin/python -m scripts.validate_studies` to collect studies_*.csv from MT5_DIR. The script validates broker, instrument, timeframe, timestamp, closing price and finite values. It rejects conflicting duplicate observations and counts identical timestamps once. Missing closed database matches are reported separately. The two calculation modes are compared separately at the same M1 close. The private data/reports/native_validation.csv lists the latest paired Python and MT5 values, observation count, mean and maximum absolute error, tolerance, result and explanation. Zero valid overlaps are unavailable. A maximum outside tolerance requires review.
+
+Tolerances are engineering comparison thresholds chosen for this profile. Use 0.005 USD, half the observed price increment, for price-valued studies and 0.0001 index units for RSI, ADX and DI. A single matching point cannot validate the implementation across market conditions. The reporting baseline always uses EMA9 for signal. The extra signal_sma row tests a trailing SMA9 over the same MACD line. atr_simple tests a 14-bar arithmetic mean of true range separately from the application's Wilder ATR14. No dashboard ATR definition changed. The terminal's earlier seed history can change recursive results without changing a fixed-length SMA.
+
+## Historical batch procedure
+
+In MT5 refresh Scripts and run AurumHistory on the connected MetaQuotes-Demo XAUUSD M1 chart. Keep AurumExport23 attached and automated trading disabled. The script requests 120 completed M1 buffer observations by default. It writes a new studies file and a backfill/availability report containing the server, terminal and loaded-series first dates, bar counts, configured limit and requested bounds. Zero or 1970 values are inconclusive. The server's first date alone cannot establish full M1 coverage.
+
+FromServer and UntilServer are inclusive and exclusive broker-clock bounds. Zero targets one calendar year ending at the current M1 open. Reuse explicit bounds to reproduce a run. The exporter walks backward in at most seven-day increments with a default 750 ms pause and a minimum of 500 ms. Published files are checkpoints. Partial writes are ignored. It stops on unsynchronized, unavailable or uncertain ranges, including a request before the loaded series. Check the terminal's maximum chart bars and available history before retrying. A changing default end may produce an overlapping partial week.
+
+Run `.venv/bin/python -m scripts.backfill` after migrations to stage completed batches. The importer validates file identity, interval bounds, native fields, ordered times and OHLC. It commits each file separately with its SHA-256 checkpoint and rejects conflicting wall-clock duplicates. Files remain intact. PostgreSQL backfill_m1 and backfill_batches are separate from native_m1 and candles. No UTC conversion, promotion, historical overwrite or analytical consumption occurs. Re-run the validator after relevant verified history is available. An uninterrupted file series alone cannot prove historical time offsets or completeness.

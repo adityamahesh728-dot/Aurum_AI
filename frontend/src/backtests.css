@@ -1,0 +1,218 @@
+.bt {
+  max-width: 1450px;
+  margin: auto;
+  padding: 32px 3vw 80px;
+  color: #adb3bd;
+  font: 14px/1.6 system-ui;
+  color-scheme: dark;
+  font-variant-numeric: tabular-nums;
+}
+.bt h1,
+.bt h2,
+.bt h3,
+.bt strong {
+  color: #f1f0eb;
+  font-weight: 550;
+}
+.bt h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -1.5px;
+  margin: 16px 0;
+}
+.bt h2 {
+  font-size: 21px;
+}
+.bt h3 {
+  font-size: 16px;
+  margin: 5px 0 12px;
+}
+.bt a,
+.bt small,
+.bt b,
+.bt summary {
+  color: #edc376;
+}
+.bt small {
+  letter-spacing: 0.9px;
+  font-size: 11px;
+}
+.bt article {
+  border: 1px solid #30343b;
+  background: #121519;
+  border-radius: 13px;
+  padding: 18px;
+  margin: 12px 0;
+  min-width: 0;
+}
+.bthead,
+.btform,
+.btmonths {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.btform {
+  justify-content: flex-start;
+  align-items: end;
+}
+.bt label {
+  font-size: 12px;
+  text-transform: capitalize;
+}
+.bt select,
+.bt button,
+.bt input {
+  display: block;
+  max-width: 100%;
+  font-size: 13px;
+  padding: 9px;
+  background: #1b1f25;
+  color: #eee;
+  border: 1px solid #343840;
+  border-radius: 7px;
+  min-width: 0;
+}
+.bt button {
+  background: #e4be7d;
+  color: #110f09;
+  font-weight: 600;
+}
+.bt button:disabled {
+  opacity: 0.6;
+}
+.bt summary,
+.bt select,
+.bt button,
+.bt tr[tabindex] {
+  cursor: pointer;
+}
+.bt details {
+  margin-top: 14px;
+}
+.btmetrics,
+.btgrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.btmetrics strong {
+  display: block;
+  font-size: clamp(18px, 2vw, 26px);
+  margin-top: 4px;
+}
+.btmetrics article,
+.btgrid article {
+  margin-bottom: 0;
+}
+.btgrid {
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+}
+.btgrid svg {
+  cursor: crosshair;
+}
+.btmonths {
+  justify-content: start;
+}
+.btmonths div {
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: #f7f6f3;
+}
+.btbar {
+  display: grid;
+  grid-template-columns: 86px 1fr 40px;
+  gap: 12px;
+  align-items: center;
+  text-transform: capitalize;
+}
+.bt meter {
+  width: 100%;
+  height: 16px;
+}
+.bt meter::-webkit-meter-optimum-value {
+  background: #cea85b;
+}
+.bt p {
+  margin: 9px 0;
+}
+.btwrap,
+.bt pre {
+  overflow: auto;
+  max-height: 380px;
+}
+.bt table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: right;
+  white-space: nowrap;
+}
+.bt th,
+.bt td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #252a31;
+}
+.bt th {
+  font-weight: 500;
+  color: #c5af85;
+  position: sticky;
+  top: 0;
+  background: #171a1f;
+}
+.bt td:first-child,
+.bt th:first-child {
+  text-align: left;
+}
+.bt tr:hover {
+  background: #252421;
+}
+.bt .neg {
+  color: #ee8a83;
+}
+.bt .pos {
+  color: #77ceba;
+}
+.btmodal {
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  z-index: 25;
+  padding: 4vh 3vw;
+  overflow: auto;
+}
+.btmodal > div {
+  max-width: 1050px;
+  margin: auto;
+}
+.btmodal button {
+  margin-left: auto;
+}
+@media (max-width: 950px) {
+  .btmetrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .btgrid {
+    grid-template-columns: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .btmetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .bt article {
+    padding: 12px;
+  }
+  .btform label {
+    width: 100%;
+  }
+  .btform select,
+  .btform input {
+    width: 100%;
+  }
+  .bt {
+    padding: 20px 12px;
+    overflow-wrap: anywhere;
+  }
+}
