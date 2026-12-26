@@ -1,3 +1,4 @@
+import AgentActivity from "./AgentActivity";
 import { useFeed, useReport } from "./Context18";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -413,6 +414,12 @@ export default function Assistant() {
             {last?.inference || "Deterministic"}
           </small>
           <h1>AURUM AI Assistant</h1>
+          <AgentActivity
+            key={JSON.stringify(ctx)}
+            context={ctx}
+            advanced={advanced}
+            prompt={text || turns.at(-1)?.question}
+          />
           <div className="review18">
             XAUUSD · {ctx.frame} · {ctx.mode} ·{" "}
             {ctx.cutoff

@@ -35,3 +35,29 @@ async def ask(q: Request, request: Connection) -> Answer:
         ) from None
     finally:
         task.cancel()
+
+
+from ..agents.engine import Orchestrator, Result
+
+
+@router.post("/agents", response_model=Result)
+async def agents(q: Request, request: Connection) -> Result:
+    if not slots.acquire(False):
+        raise HTTPException(429, "Analysis queue full.")
+    try:
+        run = Orchestrator(q)
+        job = asyncio.create_task(run.run())
+        try:
+            async with asyncio.timeout(15):
+                while not job.done():
+                    await asyncio.wait([job], timeout=0.15)
+                    if await request.is_disconnected():
+                        raise HTTPException(499, "Cancelled")
+                return job.result()
+        except TimeoutError:
+            raise HTTPException(504, "Evidence deadline exceeded.") from None
+        finally:
+            job.cancel()
+            await asyncio.gather(job, return_exceptions=True)
+    finally:
+        slots.release()

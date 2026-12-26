@@ -112,3 +112,7 @@ Phase 17 uses the existing free demo source, existing Python dependencies and lo
 ## Phase 18 · December 25, 2026
 
 No new dependencies, external providers, billing keys, hosted storage, telemetry or inference services. The new views read same-origin AURUM reports and local PostgreSQL. The optional lens availability check only reads /api/tags at 127.0.0.1 port 11434 when AURUM_LOCAL_LENS is explicitly enabled. It neither downloads a model nor requests a generation. Screenshots use installed Chrome and local disk. Estimated incremental application service charge for this change is zero under the existing local setup. Development subscription usage is separate. This is a change review, not an audit of outside accounts or broker billing.
+
+## Local agent review
+
+Deterministic Python policies, in-process scheduling and existing React controls use the existing local sources. No new dependency, model download, API credential, paid service, cloud inference or telemetry was introduced. Estimated added application service charge is zero. GitHub publication and developer subscription usage are separate from application operation.

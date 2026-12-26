@@ -1,3 +1,4 @@
+import AgentActivity from "./AgentActivity";
 import { lazy, Suspense, useEffect, useState, useRef } from "react";
 import { type Snapshot, type Level, fmt } from "./intelligenceTypes";
 const Journal = lazy(() => import("./Journal"));
@@ -196,6 +197,14 @@ export function Narrative({ d, ask, current, advanced }: Props) {
   const split = f.up.length > 0 && f.down.length > 0;
   return (
     <div className="ic-brief">
+      <AgentActivity
+        context={{
+          frame: d.frame,
+          mode: d.mode,
+          cutoff: d.status === "HISTORICAL" ? d.as_of : null,
+        }}
+        advanced={advanced}
+      />
       <strong>
         {!current
           ? "No eligible current analysis. " +

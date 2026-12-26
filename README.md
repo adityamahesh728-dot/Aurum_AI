@@ -14,6 +14,36 @@ A delayed candle can change a historical chart. AURUM records arrival times so a
 
 *The demo uses generated prices. No broker account, database or inference service is needed for this view.*
 
+## Multi-agent analysis
+
+Open **Agent Activity** in the assistant or the trader briefing. A request creates a bounded task graph. Nine deterministic roles use 19 allowlisted, read-only tools. The trace records actual requests, source references, disagreements, failures and verification decisions. This works without a language model, hosted inference or a separate agent service.
+
+```mermaid
+flowchart LR
+  O[Orchestrator] --> T[Technical]
+  O --> S[Structure]
+  O --> P[Pattern]
+  T & S & P --> G[Strategy]
+  O --> M[ML research]
+  O --> K[Risk]
+  G --> K
+  K & M --> C[Critic]
+  C -->|bounded revision| O
+  C --> W[Report]
+```
+
+The planner chooses a subset for each goal. A spread check goes directly to risk. An accuracy question uses authorized research summaries. Market tasks share one timestamped capture. A stale quote blocks current claims. The critic can return an inconsistent finding for up to two revision rounds.
+
+| Quote-only review | Multi-role briefing |
+|---|---|
+| ![Risk review and event trace on an isolated fixture](docs/images/agent-risk.png) | ![Dependency graph for a briefing without a connected feed](docs/images/agent-graph.png) |
+
+*Chrome captures from a disconnected synthetic test environment. The blocked result demonstrates how the system handles absent live evidence.*
+
+On an [eight-case paired diagnostic](AGENT_EVALUATION.md), the existing assistant completed six cases and the orchestrated implementation completed eight. Both recognized all eight intents. The observed differences involved explicit disagreement reporting and an unavailable quote service. Median controlled processing time increased from 0.91 to 3.38 ms. This small diagnostic does not establish general superiority or trading performance.
+
+Explore the [architecture](MULTI_AGENT_ARCHITECTURE.md), [agent policies](AGENT_POLICIES.md), [tool registry](AGENT_TOOL_REGISTRY.md), [message sequence](INTER_AGENT_COMMUNICATION.md) and [critic tests](CRITIC_AND_VERIFICATION.md).
+
 ## Explore the system
 
 | Area | Engineering focus |
@@ -86,7 +116,7 @@ For persistent storage and the second screenshot's fixture, follow [PostgreSQL s
 
 ## Verification
 
-The isolated publication build passed TypeScript checking and Vite compilation. The Python suite recorded **725 passed, one skipped and one expected failure** using the existing Python 3.12 research environment. The skipped check requires private prospective artifacts. **25 Chrome tests passed** with isolated fixtures. These results measure software behavior, not market performance.
+The isolated publication build passed TypeScript checking and Vite compilation. The Python suite recorded **751 passed, one skipped and one expected failure** using the existing Python 3.12 research environment. The skipped check requires private prospective artifacts. **27 Chrome tests passed** with isolated fixtures. These results measure software behavior, not market performance.
 
 After installing the frontend packages, build before testing the production entry point. Install Google Chrome for the Playwright suite.
 

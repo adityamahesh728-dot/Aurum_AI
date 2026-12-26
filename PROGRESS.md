@@ -225,3 +225,9 @@ Validated the six-frame terminal manifest. 534,482 M1 bars reported, no tick row
 [Trader experience and verification](PHASE18.md) covers stale evidence isolation, replay availability, spread provenance, navigation, chart labels, seven demonstration topics, strategy comparison, assistant context and frozen Lab reporting. Phase 17.1 acquisition remains deferred. No forecast or trading changes.
 
 726 backend tests passed with one expected failure and one Starlette deprecation warning. All 25 Chrome tests passed. TypeScript, production build, schema 84a001, isolated PostgreSQL ledger rollback and frozen S8.4.1 digest passed. All 32 production after views fit the viewport. The dashboard is online with feed and latency degradation. Active-market validation remains pending.
+
+## Phase 19 · Local agent orchestration
+
+Implemented nine deterministic roles, 19 read-only tools, request-local evidence and bounded review. See [architecture](MULTI_AGENT_ARCHITECTURE.md) and [evaluation](AGENT_EVALUATION.md). The risk gate blocked current market conclusions during the production Chrome check. Session verification and latency remain degraded. The frozen simulation fingerprint mismatch still withholds the registered costs report. No study pin or experiment was changed.
+
+752 backend tests passed with one expected failure and a Starlette deprecation warning. All 27 Chrome tests, the production frontend build and isolated PostgreSQL rollback passed. The S8.4.1 digest matched. A non-listening web child held open browser streams during guarded restart. Only that web child was terminated after graceful shutdown stalled. The guardian restored the listener and the issuer and review workers remained online.
